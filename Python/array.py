@@ -14,6 +14,13 @@ class OurArray:
 
         # Return the new array (since we can't modify the original in-place)
         return new_array
+    
+    def get_at(self, source, index: int):
+        if index < 0 or index >= len(source.contents):
+            raise IndexError("Index out of bounds")
+        
+        element_ptr = ctypes.cast(source, ctypes.POINTER(ctypes.c_int))
+        return element_ptr[index]           
 
 
 if __name__ == "__main__":
@@ -24,4 +31,7 @@ if __name__ == "__main__":
     resized_arr = arrobj.resize(ctypes.pointer(arr), 10)
 
     print("Resized array:", list(resized_arr))
+
+    item = arrobj.get_at(ctypes.pointer(arr), 3)
+    print("Element at index 3:", item)
 
